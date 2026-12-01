@@ -1376,5 +1376,19 @@ iframe.onload = function () {
 };
 
 </script>
+<script>
+
+// Counts this visit on the church's own server. Only the time is saved.
+// Reloading in the same tab within 30 minutes is not counted again.
+(function(){
+    if(!['www.shalomchurch.co.in','shalomchurch.co.in'].includes(location.hostname)) return;
+    try{
+        if(Date.now() - Number(sessionStorage.getItem('counted') || 0) < 30*60*1000) return;
+        sessionStorage.setItem('counted', Date.now());
+    }catch(e){}
+    if(navigator.sendBeacon) navigator.sendBeacon('https://pray.shalomchurch.co.in/api/visit');
+})();
+
+</script>
 </body>
 </html>
