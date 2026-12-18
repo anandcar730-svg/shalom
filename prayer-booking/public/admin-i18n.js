@@ -63,3 +63,6 @@ Object.assign(I18N.ml, {
   perHourText: (m, n, raw) => `60 ÷ ${m} = ${raw}${raw !== n ? ` → ${n} പൂർണ്ണ സമയങ്ങൾ` : ''} (ഒരു മണിക്കൂറിൽ)`,
   freeCount: (n) => `${n} ഒഴിവ്`, normalTag: 'സാധാരണ',
 });
+
+Object.assign(I18N.en, { poFilterPh: 'Filter by post office (name or PIN)', clearBtn: 'Clear', matchOf: (n) => `${n} booking(s) match` });
+Object.assign(I18N.ml, { poFilterPh: 'പോസ്റ്റ് ഓഫീസ് അനുസരിച്ച് തിരയുക (പേര് അല്ലെങ്കിൽ പിൻകോഡ്)', clearBtn: 'മായ്ക്കുക', matchOf: (n) => `${n} ബുക്കിംഗ് ഒത്തുവന്നു` });

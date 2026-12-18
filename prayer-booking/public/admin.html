@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="i18n.js"></script>
 <script src="i18n-extra.js"></script>
+<script src="postoffice.js"></script>
 <script src="admin-i18n.js"></script>
 </head>
 <body>
@@ -38,6 +39,8 @@
         <option value="thirumala" data-i18n="cThirumala"></option>
         <option value="poovar" data-i18n="cPoovar"></option>
       </select>
+      <div class="fline"><input id="fplace" maxlength="120" data-i18n-ph="poFilterPh"><button type="button" class="btn sm ghost" id="fclear" data-i18n="clearBtn"></button></div>
+      <div class="hint" id="fmatch" style="margin:6px 0 10px"></div>
       <div class="seg"><button type="button" data-seg="up" class="on" data-i18n="sUpcoming"></button><button type="button" data-seg="past" data-i18n="sPast"></button></div>
       <div id="bkList"></div>
     </section>
@@ -142,6 +145,10 @@ document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => {
   $('tab-slots').classList.toggle('hidden', b.dataset.tab !== 'slots');
 });
 $('fcenter').onchange = () => renderBookings();
+attachPostOffice($('fplace'));
+$('fplace').addEventListener('input', () => renderBookings());
+$('fplace').addEventListener('change', () => renderBookings());   // fired when a post office is picked from the list
+$('fclear').onclick = () => { $('fplace').value = ''; delete $('fplace').dataset.pin; renderBookings(); };
 document.querySelectorAll('.seg button').forEach((b) => b.onclick = () => {
   seg = b.dataset.seg; document.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x === b)); renderBookings();
 });
@@ -223,7 +230,10 @@ function arrChip(b, past) {
 
 function renderBookings() {
   const fc = $('fcenter').value;
-  const withB = slots.filter((s) => s.bookings.length && (!fc || s.center === fc));
+  const fp = $('fplace').value.trim().toLowerCase(), pin = $('fplace').dataset.pin;
+  const hit = (b) => !fp || (pin ? b.place.includes(`(${pin})`) : b.place.toLowerCase().includes(fp));
+  const withB = slots.filter((s) => !fc || s.center === fc).map((s) => ({ ...s, bookings: s.bookings.filter(hit) })).filter((s) => s.bookings.length);
+  $('fmatch').textContent = fp ? t('matchOf', withB.reduce((n, s) => n + s.bookings.length, 0)) : '';
   const up = withB.filter((s) => !s.past).sort((a, b) => a.start_ts - b.start_ts);
   const past = withB.filter((s) => s.past).sort((a, b) => b.start_ts - a.start_ts);
   const todayKey = F.key.format(Date.now());

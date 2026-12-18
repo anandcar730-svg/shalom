@@ -174,3 +174,7 @@ html{overflow-x:hidden}
 .combo-list li .pin{margin-left:8px;font-size:13px;font-weight:600;color:var(--brand-d);font-variant-numeric:tabular-nums}
 .combo-list li small{display:block;color:var(--muted);font-size:12.5px}
 .combo-list .combo-hint,.combo-list .combo-empty{color:var(--muted);cursor:default;font-size:13px}
+
+.fline{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
+.fline .combo{flex:1;min-width:0}
+.fline .btn{flex:none;margin-top:6px}

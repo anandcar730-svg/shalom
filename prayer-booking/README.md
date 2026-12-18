@@ -36,6 +36,7 @@ Requires Node 22.13+ (uses the built-in `node:sqlite`, no database to install).
   (all 16,928 post offices of Kerala and Tamil Nadu). It tolerates spelling variants (Poovar finds Puvar, Thirumala finds Tirumala) and lists offices in
   `PO_HOME_DISTRICT` (default Thiruvananthapuram) first. If nothing matches, the typed text is kept. The list is served from `postoffices.json`;
   rebuild it from a new India Post CSV with `node tools/build-postoffices.js file.csv`.
+  The admin Bookings tab has the same search box as a **filter**: pick a post office (matched by its PIN) or type part of a name to see only those bookings.
 - **Slots per hour** = 60 ÷ minutes per slot (whole slots only, for example 60 ÷ 25 = 2.4 gives 2). Shown under each hour on the reception page and in the admin planner.
 - **Admin slot planner**: enter minutes per slot and people per slot to see slots per hour, people per hour and the capacity for the day,
   next to the usual crowd and the expected number of people for each hour. Tick the hours and create the whole day in one click.
