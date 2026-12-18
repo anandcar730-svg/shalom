@@ -11,7 +11,7 @@ Object.assign(I18N.en, {
   confirmDelSlot: 'Delete this slot?', confirmDelSlotN: (n) => `Delete this slot? ${n} booked person(s) will be notified on WhatsApp.`,
   confirmCancel: 'Cancel this booking and notify them?', chat: 'Chat on WhatsApp', yes: 'Yes', no: 'No', phoneLbl: 'WhatsApp',
   center: 'Prayer Tower', centerHint: 'Kattakada: Mon, Tue, Thu, Fri. Thirumala: Tue, Sat. Poovar: Tue. Visitors can book from the day before.', errMonTue: 'This Prayer Tower is not open on that day. Kattakada: Monday, Tuesday, Thursday, Friday. Thirumala: Tuesday, Saturday. Poovar: Tuesday only.',
-  allCenters: 'All Prayer Towers', placeLbl: 'Place',
+  allCenters: 'All Prayer Towers', placeLbl: 'Post office',
 });
 Object.assign(I18N.ml, {
   aTitle: 'പ്രാർത്ഥനാ അഡ്മിൻ', aView: 'പൊതു പേജ് കാണുക', aLogin: 'അഡ്മിൻ ലോഗിൻ', aPw: 'പാസ്‌വേഡ്', aLoginBtn: 'ലോഗിൻ', aLogout: 'ലോഗൗട്ട്',
@@ -26,7 +26,7 @@ Object.assign(I18N.ml, {
   confirmDelSlot: 'ഈ സമയം ഒഴിവാക്കണോ?', confirmDelSlotN: (n) => `ഈ സമയം ഒഴിവാക്കണോ? ബുക്ക് ചെയ്ത ${n} പേർക്ക് വാട്സ്ആപ്പിൽ അറിയിപ്പ് പോകും.`,
   confirmCancel: 'ഈ ബുക്കിംഗ് റദ്ദാക്കി അവരെ അറിയിക്കണോ?', chat: 'വാട്സ്ആപ്പിൽ സംസാരിക്കുക', yes: 'അതെ', no: 'അല്ല', phoneLbl: 'വാട്സ്ആപ്പ്',
   center: 'പ്രാർത്ഥനാ ടവർ', centerHint: 'കാട്ടാക്കട: തിങ്കൾ, ചൊവ്വ, വ്യാഴം, വെള്ളി. തിരുമല: ചൊവ്വ, ശനി. പൂവാർ: ചൊവ്വ. തലേദിവസം മുതൽ ബുക്ക് ചെയ്യാം.', errMonTue: 'ആ ദിവസം ഈ ടവർ തുറക്കില്ല. കാട്ടാക്കട: തിങ്കൾ, ചൊവ്വ, വ്യാഴം, വെള്ളി. തിരുമല: ചൊവ്വ, ശനി. പൂവാർ: ചൊവ്വ മാത്രം.',
-  allCenters: 'എല്ലാ ടവറുകളും', placeLbl: 'സ്ഥലം',
+  allCenters: 'എല്ലാ ടവറുകളും', placeLbl: 'പോസ്റ്റ് ഓഫീസ്',
 });
 
 // ---- planner, extra slots, arrival status, reception ----

@@ -24,3 +24,12 @@ Object.assign(I18N.ml, {
   slotsFree: (n) => `${n} സമയം ഒഴിവുണ്ട്`,
   dayFree: (n, spots) => `ഈ ദിവസം ${n} സമയങ്ങൾ ഒഴിവുണ്ട് (${spots} സീറ്റ്)`,
 });
+
+Object.assign(I18N.en, {
+  place: 'Post office', placePh: 'Type a post office name or PIN code', errPlace: 'Please choose or type your post office.',
+  poHint: 'Type at least 2 letters of the post office name, or its PIN code.', poNone: 'No post office found. You can keep what you typed.',
+});
+Object.assign(I18N.ml, {
+  place: 'പോസ്റ്റ് ഓഫീസ്', placePh: 'പോസ്റ്റ് ഓഫീസിന്റെ പേര് അല്ലെങ്കിൽ പിൻകോഡ് ടൈപ്പ് ചെയ്യുക', errPlace: 'നിങ്ങളുടെ പോസ്റ്റ് ഓഫീസ് തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യുക.',
+  poHint: 'പോസ്റ്റ് ഓഫീസിന്റെ പേരിലെ രണ്ട് അക്ഷരമെങ്കിലും, അല്ലെങ്കിൽ പിൻകോഡ് ടൈപ്പ് ചെയ്യുക.', poNone: 'പോസ്റ്റ് ഓഫീസ് കണ്ടെത്തിയില്ല. നിങ്ങൾ ടൈപ്പ് ചെയ്തത് തന്നെ നൽകാം.',
+});

@@ -32,6 +32,10 @@ Requires Node 22.13+ (uses the built-in `node:sqlite`, no database to install).
   (A reminder is skipped when the booking was made too close to the time; the arrival question is not sent for bookings made in the last 10 minutes.)
 - **Reception** (`/reception.html`, password `RECEPTION_PASSWORD`): books walk-ins into **normal slots and extra slots**. Extra slots are created by the admin
   (Slot type = Extra) and are never shown to website visitors. Normal slots share their seats with the website, so a seat booked at reception is no longer free online.
+- **Post office field**: the "Post office" box on the booking and reception pages is a search box. Type a post office name or PIN code and pick from the list
+  (all 16,928 post offices of Kerala and Tamil Nadu). It tolerates spelling variants (Poovar finds Puvar, Thirumala finds Tirumala) and lists offices in
+  `PO_HOME_DISTRICT` (default Thiruvananthapuram) first. If nothing matches, the typed text is kept. The list is served from `postoffices.json`;
+  rebuild it from a new India Post CSV with `node tools/build-postoffices.js file.csv`.
 - **Slots per hour** = 60 ÷ minutes per slot (whole slots only, for example 60 ÷ 25 = 2.4 gives 2). Shown under each hour on the reception page and in the admin planner.
 - **Admin slot planner**: enter minutes per slot and people per slot to see slots per hour, people per hour and the capacity for the day,
   next to the usual crowd and the expected number of people for each hour. Tick the hours and create the whole day in one click.

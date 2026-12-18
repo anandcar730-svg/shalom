@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="i18n.js"></script>
 <script src="i18n-extra.js"></script>
+<script src="postoffice.js"></script>
 <script src="admin-i18n.js"></script>
 </head>
 <body>
@@ -31,7 +32,7 @@
         <label for="name" data-i18n="name"></label><input id="name" maxlength="80" autocomplete="off">
         <label for="phone" data-i18n="phone"></label>
         <div class="phone"><div class="cc">+91</div><input id="phone" type="tel" inputmode="numeric" autocomplete="off" placeholder="94003 18000"></div>
-        <label for="place" data-i18n="place"></label><input id="place" maxlength="80" autocomplete="off">
+        <label for="place" data-i18n="place"></label><input id="place" maxlength="120" data-i18n-ph="placePh">
         <label for="lang" data-i18n="rLangLbl"></label>
         <select id="lang"><option value="en">English</option><option value="ml">മലയാളം</option></select>
         <button class="btn" id="go" data-i18n="rBook"></button>
@@ -122,6 +123,7 @@ function renderSlots() {
   }
 }
 
+attachPostOffice($('place'));
 $('bform').onsubmit = async (e) => {
   e.preventDefault(); if (!chosen) return;
   const out = $('out'); out.className = ''; out.textContent = '';

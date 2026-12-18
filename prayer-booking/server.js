@@ -1,6 +1,7 @@
 const express = require('express');
 const crypto = require('crypto');
 const path = require('path');
+const fs = require('fs');
 // Load .env if present (no extra dependency). Must run before the modules below read process.env.
 try { process.loadEnvFile(path.join(__dirname, '.env')); } catch {}
 const db = require('./db');
@@ -158,7 +159,7 @@ function createBooking({ slotId, name, phone, place, lang, source, kinds, graceM
 }
 
 function readBookingBody(req) {
-  const name = clean(req.body.name, 80), phone = normalizePhone(req.body.phone), place = clean(req.body.place, 80);
+  const name = clean(req.body.name, 80), phone = normalizePhone(req.body.phone), place = clean(req.body.place, 120);
   const slotId = Number(req.body.slotId), lang = pickLang(req.body.lang);
   if (!name) return { error: 'Please enter the name.' };
   if (!phone) return { error: 'Please enter a valid WhatsApp number.' };
@@ -173,6 +174,51 @@ function adminAlert(b, slot, tag = '') {
     `🆕 New prayer appointment${tag}\n${b.name} (+${b.phone})\n🏠 ${b.place}\n📍 ${centerName(slot.center)}\n📅 ${fmt(slot)}`,
     { name: 'admin_new_booking', lang: 'en', params: [b.name, '+' + b.phone, b.place, centerName(slot.center), fmt(slot)] });
 }
+
+// ---------- post office search (Kerala + Tamil Nadu), built by tools/build-postoffices.js ----------
+// Spelling-tolerant key: Malayalam/Tamil place names are spelled many ways (Poovar/Puvar, Thirumala/Tirumala, Kattakada/Katakada).
+const phon = (x) => String(x).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ')
+  .replace(/zh/g, 'l').replace(/oo/g, 'u').replace(/ee/g, 'i').replace(/aa/g, 'a').replace(/ou/g, 'u')
+  .replace(/([tdkgcpbsj])h/g, '$1').replace(/w/g, 'v').replace(/z/g, 'l').replace(/([a-z])\1+/g, '$1').replace(/\s+/g, ' ').trim();
+const PO_HOME_DISTRICT = String(process.env.PO_HOME_DISTRICT || 'Thiruvananthapuram').toLowerCase();
+let PO = [];
+try {
+  PO = JSON.parse(fs.readFileSync(path.join(__dirname, 'postoffices.json'), 'utf8')).map(([name, pin, district, state, type]) => ({
+    name, pin, district, state, type, nameLc: name.toLowerCase(), nameP: phon(name),
+    hay: `${name} ${pin} ${district} ${state}`.toLowerCase(), hayP: phon(`${name} ${pin} ${district} ${state}`),
+  }));
+} catch { console.warn('postoffices.json not found: post office search is off (run tools/build-postoffices.js).'); }
+
+function searchPostOffices(q, max = 15) {
+  const s = String(q || '').toLowerCase().replace(/[^a-z0-9. ]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (s.length < 2) return [];
+  const toks = s.split(' ').filter(Boolean).slice(0, 5);
+  const ps = phon(s), ptoks = ps.split(' ').filter(Boolean);
+  const hits = [];
+  for (const o of PO) {
+    const exact = toks.every((t) => o.hay.includes(t));
+    if (!exact && !(ptoks.length && ptoks.every((t) => o.hayP.includes(t)))) continue;
+    let score;
+    if (exact) {
+      score = 3;
+      if (o.pin.startsWith(s) || o.nameLc.startsWith(s)) score = 0;                              // starts with what was typed
+      else if (o.nameLc.split(/[ .\-]+/).some((w) => w.startsWith(toks[0]))) score = 1;          // a word starts with it
+      else if (o.nameLc.includes(toks[0])) score = 2;                                            // contains it
+    } else {                                                                                     // only matches by similar spelling
+      score = o.nameP.startsWith(ps) ? 0.6 : o.nameP.split(' ').some((w) => w.startsWith(ptoks[0])) ? 2.2 : 2.8;
+    }
+    if (o.type === 'BO') score += 0.4;                                                          // main offices first
+    if (o.state === 'Kerala') score -= 0.25;                                                    // the church is in Kerala,
+    if (o.district.toLowerCase() === PO_HOME_DISTRICT) score -= 1.0;                            // so nearby offices come first
+    hits.push([score + o.nameLc.length / 1000, o]);
+  }
+  hits.sort((a, b) => a[0] - b[0]);
+  return hits.slice(0, max).map(([, o]) => ({ name: o.name, pin: o.pin, district: o.district, state: o.state }));
+}
+app.get('/api/postoffices', limit(240, 60 * 1000), (req, res) => {
+  res.set('Cache-Control', 'public, max-age=3600');
+  res.json(searchPostOffices(req.query.q));
+});
 
 // ---------- public API ----------
 app.get('/api/slots', (req, res) => {

@@ -164,3 +164,13 @@ html{overflow-x:hidden}
 .days2 .date.sel small.cnt{color:#d6f5f0}
 .days2 .date:disabled small.cnt{color:#9a9a9a}
 .slotcount{margin:-4px 0 8px;font-weight:500}
+
+/* post office search box */
+.combo{position:relative}
+.combo-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;max-height:min(320px,50vh);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.16);list-style:none;margin:0;padding:4px;text-align:left}
+.combo-list li{padding:9px 12px;border-radius:8px;cursor:pointer;line-height:1.35}
+.combo-list li[role=option]:hover,.combo-list li.active{background:var(--soft)}
+.combo-list li b{font-weight:600}
+.combo-list li .pin{margin-left:8px;font-size:13px;font-weight:600;color:var(--brand-d);font-variant-numeric:tabular-nums}
+.combo-list li small{display:block;color:var(--muted);font-size:12.5px}
+.combo-list .combo-hint,.combo-list .combo-empty{color:var(--muted);cursor:default;font-size:13px}
