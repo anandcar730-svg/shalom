@@ -5,6 +5,31 @@ WhatsApp sending through Meta's Cloud API.
 
 Replace `pray.shalomchurch.co.in` below with your real subdomain everywhere.
 
+
+## Quick install on Ubuntu (22.04 / 24.04)
+Do this first if your server runs Ubuntu. The steps further below are the same thing done by hand (written for Oracle Linux).
+
+1. Point your domain (an `A` record such as `pray.example.org`) at the server's public IP. On Oracle Cloud also open ports
+   **80 and 443** in the console (Networking, your subnet, Security List, add ingress rules for `0.0.0.0/0`, TCP 80 and 443).
+2. Upload the zip and unzip it (your computer to the server):
+   ```bash
+   scp prayer-booking.zip ubuntu@YOUR_SERVER_IP:~
+   ssh ubuntu@YOUR_SERVER_IP
+   sudo apt-get update && sudo apt-get install -y unzip
+   unzip -o prayer-booking.zip && cd prayer-booking
+   ```
+3. Run the installer (use your own domain and email):
+   ```bash
+   sudo bash deploy/ubuntu-install.sh pray.example.org you@example.org
+   ```
+   It installs Node 22, Nginx and Certbot, copies the app to `/opt/prayer-booking`, creates `.env` with random admin and
+   reception passwords (shown at the end), starts the app as a service, opens the firewall and gets the HTTPS certificate.
+4. Add your WhatsApp settings: `sudo nano /opt/prayer-booking/.env` (see `WHATSAPP_TEMPLATES.md`), then
+   `sudo systemctl restart prayer-booking`.
+
+To update later, upload and unzip the new zip, and run the same installer command again. Your `.env` and `data/` folder are kept.
+Useful: `sudo systemctl status prayer-booking`, `sudo journalctl -u prayer-booking -f`. Back up `/opt/prayer-booking/data`.
+
 ## 1. DNS
 Point an A record for your subdomain at your Oracle Cloud instance's public IP:
 ```

@@ -2,6 +2,9 @@
 
 Admin publishes prayer slots; people book them on the website; everyone gets updates on WhatsApp.
 
+## Install on an Ubuntu server
+`sudo bash deploy/ubuntu-install.sh your.domain.org you@example.org` does the whole setup (see DEPLOY.md, "Quick install on Ubuntu").
+
 ## Run
 ```bash
 cd prayer-booking
